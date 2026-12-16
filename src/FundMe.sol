@@ -1,15 +1,11 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.20;
 
-
 contract FundMe {
-    
     address public immutable i_owner;
 
-    
     mapping(address => uint256) public addressToAmountFunded;
 
-    
     address[] public funders;
 
     event Funded(address indexed funder, uint256 amount);
@@ -23,10 +19,8 @@ contract FundMe {
         i_owner = msg.sender;
     }
 
-   
     function fund() public payable {
         if (msg.value == 0) revert FundMe__ZeroContribution();
-
 
         if (addressToAmountFunded[msg.sender] == 0) {
             funders.push(msg.sender);
@@ -35,7 +29,6 @@ contract FundMe {
 
         emit Funded(msg.sender, msg.value);
     }
-
 
     function withdraw() public {
         if (msg.sender != i_owner) revert FundMe__NotOwner();
@@ -53,7 +46,6 @@ contract FundMe {
 
         emit Withdrawn(i_owner, amount);
     }
-
 
     function getFundersCount() public view returns (uint256) {
         return funders.length;

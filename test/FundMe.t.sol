@@ -58,6 +58,4 @@ contract FundMeTest is Test {
         assertEq(fundMe.getFundersCount(), 2);
         assertEq(address(fundMe).balance, 1.5 ether);
     }
-
-
 }
